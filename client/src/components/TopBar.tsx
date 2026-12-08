@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { LogOut } from 'lucide-react';
+import { LogOut, Menu } from 'lucide-react';
 import ConfirmModal from './ConfirmModal';
 import { useAuthStore } from '../store/authStore';
 
-export default function TopBar() {
+interface TopBarProps {
+  toggleSidebar: () => void;
+}
+
+export default function TopBar({ toggleSidebar }: TopBarProps) {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
@@ -17,7 +21,16 @@ export default function TopBar() {
 
   return (
     <>
-      <header className="h-20 bg-[#0e0e10] flex items-center justify-end px-8 sticky top-0 z-30">
+      <header className="h-20 bg-[#0e0e10] flex items-center justify-between px-6 sticky top-0 z-30">
+        {/* Left side: Toggle Button */}
+        <button 
+          onClick={toggleSidebar} 
+          className="p-2 text-gray-400 hover:text-white hover:bg-[#18181b] rounded-full transition-colors"
+        >
+          <Menu className="w-6 h-6" />
+        </button>
+
+        {/* Right side: User Profile */}
         <div className="flex items-center gap-4">
           {user ? (
             <>
@@ -25,7 +38,7 @@ export default function TopBar() {
                 <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center text-black font-bold text-xs">
                   {user.name ? user.name.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}
                 </div>
-                <span className="text-sm font-medium text-gray-300">{user.name || user.email}</span>
+                <span className="text-sm font-medium text-gray-300 hidden sm:block">{user.name || user.email}</span>
               </div>
               
               <button 
