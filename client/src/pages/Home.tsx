@@ -36,7 +36,7 @@ export default function Home() {
     fetchTracks();
   }, []);
 
-  const handlePlay = (track: Track, index: number) => {
+  const handlePlay = (track: Track) => {
     // When clicking a featured track, set the whole list as the queue
     setQueue(tracks);
     playTrack(track);
@@ -89,10 +89,10 @@ export default function Home() {
           <p className="text-gray-400">No tracks available yet. Go to your Library to upload some!</p>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-            {tracks.map((track, index) => (
+            {tracks.map((track) => (
               <div 
                 key={track.id}
-                onClick={() => handlePlay(track, index)}
+                onClick={() => handlePlay(track)}
                 className="bg-[#18181b] p-4 rounded-lg hover:bg-[#282828] transition-colors cursor-pointer group relative"
               >
                 {/* Cover Image */}
